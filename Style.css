@@ -47,7 +47,8 @@ body * {
 
 #box {
   /*margin pode ser usado separadamente para cima, baixo esquerda e direta no mesmo comando! se aplicado 2 medidas (uma ou mais sempre podendo ser auto) 1-serão considerados cima e baixo 2- direita e esquerda. Caso 3 1-cima, 2- esquerda e direita, 3 baixo. Caso 4 o padrão será cima, direita, baixo, esquerda*/
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   margin: 0px auto 0px;
   padding: 10px 24px;
 }
