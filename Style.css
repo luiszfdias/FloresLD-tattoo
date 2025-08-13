@@ -33,6 +33,7 @@ body {
 
   background: var(--fundo-url) var(--background-imagem) center center/auto 100%
     repeat fixed; /* Ajuste aqui */
+  height: 100vh;
   margin: 0; /* Remove margens padrão */
   min-height: 100vh; /* Garante que o body ocupe a tela toda */
 }
@@ -48,7 +49,7 @@ body * {
 #box {
   /*margin pode ser usado separadamente para cima, baixo esquerda e direta no mesmo comando! se aplicado 2 medidas (uma ou mais sempre podendo ser auto) 1-serão considerados cima e baixo 2- direita e esquerda. Caso 3 1-cima, 2- esquerda e direita, 3 baixo. Caso 4 o padrão será cima, direita, baixo, esquerda*/
   width: 100%;
-  max-width: 400px;
+  max-width: 450px;
   margin: 0px auto 0px;
   padding: 10px 24px;
 }
@@ -106,12 +107,17 @@ body * {
   left: 0;
   z-index: 1;
   transform: translateY(-50%);
+
+  animation: moon 0.3s;
 }
 .light #switch button {
-  right: 0;
-  left: initial;
+  animation: sun 0.3s forwards;
+  /*forwards é para a animação não voltar ao reset, como a de cima ja retorna a 0 não é necessario*/
 }
+#switch button:hover {
+  outline:8px solid var(--surface-color-hover);
 
+}
 ul {
   list-style: none; /*tirar as  bolinhas de topicos*/
   display: flex;
@@ -176,4 +182,22 @@ footer {
 }
 footer a {
   font-size: 12px;
+}
+
+/*animation: como chamar o @keyframes no botão, usar a variavel aplicada*/
+@keyframes sun {
+  to {
+    left: 58%;
+  }
+  from {
+    left: 0;
+  }
+}
+@keyframes moon {
+  to {
+    left: 0;
+  }
+  from {
+    left: 58%;
+  }
 }
